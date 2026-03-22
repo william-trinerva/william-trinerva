@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prototype 2 – Modern Minimal | AOFA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ── PROTOTYPE 2: MODERN MINIMAL ──────────────
+       Tone: Clean, contemporary, approachable
+       Palette: White + deep teal + warm orange
+       Layout: Large whitespace, card-based, bold type
+    ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --teal-900: #0a2422;
+      --teal-700: #134e48;
+      --teal-500: #1a7a6e;
+      --teal-100: #e4f2f1;
+      --orange:   #e05a1c;
+      --orange-l: #f07033;
+      --bg:       #ffffff;
+      --surface:  #f8f9fa;
+      --border:   #e9eaeb;
+      --text:     #111827;
+      --muted:    #6b7280;
+    }
+    html { font-size: 16px; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); }
+    a { text-decoration: none; color: inherit; }
+
+    .proto-badge {
+      background: #0a2422; color: #f07033; text-align: center;
+      padding: 0.5rem; font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1280px; margin: 0 auto;
+      padding: 0 2rem;
+      height: 68px;
+      display: flex; align-items: center; gap: 2.5rem;
+    }
+    .logo { display: flex; align-items: center; gap: 0.75rem; }
+    .logo-mark {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, var(--teal-700), var(--teal-500));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .logo-name { font-size: 1rem; font-weight: 800; color: var(--teal-900); letter-spacing: -0.01em; }
+    .logo-sub { font-size: 0.65rem; color: var(--muted); font-weight: 400; }
+    nav { display: flex; gap: 0.1rem; margin-left: auto; }
+    .nav-link { padding: 0.5rem 0.9rem; font-size: 0.875rem; color: var(--muted); border-radius: 6px; font-weight: 500; transition: all 0.15s; }
+    .nav-link:hover { color: var(--text); background: var(--surface); }
+    .nav-link.active { color: var(--teal-700); background: var(--teal-100); }
+    .header-btns { display: flex; gap: 0.75rem; }
+    .btn-sec { padding: 0.5rem 1.25rem; border: 1.5px solid var(--border); border-radius: 8px; font-size: 0.875rem; font-weight: 600; color: var(--text); transition: all 0.15s; }
+    .btn-sec:hover { border-color: var(--teal-500); color: var(--teal-700); }
+    .btn-pri { padding: 0.5rem 1.25rem; background: var(--orange); border-radius: 8px; font-size: 0.875rem; font-weight: 700; color: white; transition: all 0.15s; }
+    .btn-pri:hover { background: var(--orange-l); }
+
+    /* ── HERO ── */
+    .hero { padding: 5rem 2rem 0; max-width: 1280px; margin: 0 auto; }
+    .hero-kicker {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.35rem 0.9rem;
+      background: var(--teal-100); border-radius: 100px;
+      color: var(--teal-700); font-size: 0.78rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      margin-bottom: 2rem;
+    }
+    .hero-kicker::before { content: '●'; font-size: 0.5rem; }
+    h1 {
+      font-size: clamp(3rem, 6vw, 5rem);
+      font-weight: 900; line-height: 1.05;
+      letter-spacing: -0.03em; color: var(--teal-900);
+      margin-bottom: 1.5rem;
+    }
+    h1 span { color: var(--orange); }
+    .hero-desc {
+      font-size: 1.15rem; color: var(--muted); line-height: 1.7;
+      max-width: 560px; margin-bottom: 2.5rem;
+    }
+    .hero-ctas { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 4rem; }
+    .btn-big { padding: 0.9rem 2.25rem; background: var(--teal-700); color: white; border-radius: 10px; font-weight: 700; font-size: 1rem; transition: all 0.2s; }
+    .btn-big:hover { background: var(--teal-500); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,122,110,0.25); }
+    .btn-text { font-size: 0.9rem; color: var(--muted); font-weight: 600; display: flex; align-items: center; gap: 0.4rem; }
+    .btn-text:hover { color: var(--text); }
+
+    /* ── HERO VISUAL ── */
+    .hero-visual {
+      background: linear-gradient(135deg, var(--teal-900) 0%, var(--teal-700) 60%, var(--teal-500) 100%);
+      border-radius: 20px 20px 0 0;
+      height: 360px;
+      position: relative;
+      overflow: hidden;
+      display: flex; align-items: flex-end;
+    }
+    .hero-visual-img {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1574482620811-1aa16ffe3c82?w=1200&q=80') center/cover no-repeat;
+      opacity: 0.45;
+    }
+    .hero-visual-stats {
+      position: relative; z-index: 1;
+      display: flex; gap: 1px;
+      width: 100%; background: rgba(255,255,255,0.08);
+    }
+    .v-stat {
+      flex: 1; padding: 1.5rem 2rem;
+      background: rgba(10,36,34,0.8);
+      backdrop-filter: blur(12px);
+    }
+    .v-stat strong {
+      display: block; font-size: 2rem; font-weight: 800;
+      color: white; letter-spacing: -0.03em; margin-bottom: 0.2rem;
+    }
+    .v-stat span { font-size: 0.78rem; color: rgba(255,255,255,0.55); }
+
+    /* ── FEATURES GRID ── */
+    .features {
+      max-width: 1280px; margin: 6rem auto; padding: 0 2rem;
+    }
+    .features-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 2.5rem;
+    }
+    .features-header h2 { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; color: var(--teal-900); }
+    .features-header a { font-size: 0.875rem; font-weight: 600; color: var(--orange); }
+    .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+    .feat-card {
+      padding: 2rem 1.75rem;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      transition: all 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .feat-card:hover {
+      border-color: var(--teal-500);
+      box-shadow: 0 8px 32px rgba(26,122,110,0.12);
+      transform: translateY(-4px);
+    }
+    .feat-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--teal-700), var(--teal-500));
+      opacity: 0; transition: opacity 0.2s;
+    }
+    .feat-card:hover::before { opacity: 1; }
+    .feat-icon {
+      width: 48px; height: 48px;
+      background: var(--teal-100); border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 1.25rem;
+    }
+    .feat-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.6rem; color: var(--teal-900); }
+    .feat-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── TWO-COLUMN LOWER ── */
+    .lower { max-width: 1280px; margin: 0 auto 6rem; padding: 0 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .card-join {
+      background: var(--teal-900); border-radius: 20px; padding: 3rem;
+      display: flex; flex-direction: column;
+    }
+    .card-join .kicker { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--teal-100); opacity: 0.6; margin-bottom: 1rem; }
+    .card-join h2 { font-size: 1.75rem; font-weight: 800; color: white; margin-bottom: 1rem; letter-spacing: -0.02em; }
+    .card-join p { color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .perks { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 2rem; }
+    .perk { display: flex; gap: 0.5rem; align-items: flex-start; }
+    .perk-dot { width: 20px; height: 20px; background: var(--orange); border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 0.6rem; color: white; font-weight: 900; margin-top: 1px; }
+    .perk span { font-size: 0.82rem; color: rgba(255,255,255,0.75); }
+    .card-join .cta-btn { padding: 0.875rem; background: var(--orange); color: white; border-radius: 10px; font-weight: 700; font-size: 0.9rem; text-align: center; transition: all 0.2s; }
+    .card-join .cta-btn:hover { background: var(--orange-l); }
+
+    .card-directory { background: var(--surface); border-radius: 20px; padding: 3rem; border: 1.5px solid var(--border); }
+    .card-directory h2 { font-size: 1.75rem; font-weight: 800; color: var(--teal-900); margin-bottom: 0.75rem; letter-spacing: -0.02em; }
+    .card-directory p { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; }
+    .dir-search {
+      display: flex; gap: 0.5rem; margin-bottom: 1.5rem;
+    }
+    .dir-search input {
+      flex: 1; padding: 0.7rem 1rem; border: 1.5px solid var(--border);
+      border-radius: 8px; font-size: 0.875rem; font-family: 'Inter', sans-serif;
+      outline: none; transition: border-color 0.15s;
+    }
+    .dir-search input:focus { border-color: var(--teal-500); }
+    .dir-search button {
+      padding: 0.7rem 1.25rem; background: var(--teal-700); color: white;
+      border: none; border-radius: 8px; font-weight: 600; font-size: 0.875rem; cursor: pointer;
+    }
+    .state-pills { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .s-pill {
+      padding: 0.4rem 0.9rem; border: 1.5px solid var(--border); border-radius: 100px;
+      font-size: 0.78rem; font-weight: 700; color: var(--teal-700); letter-spacing: 0.05em;
+      transition: all 0.15s;
+    }
+    .s-pill:hover { background: var(--teal-700); color: white; border-color: var(--teal-700); }
+    .s-pill.all { background: var(--teal-700); color: white; border-color: var(--teal-700); }
+
+    /* ── NEWS ── */
+    .news { max-width: 1280px; margin: 0 auto 6rem; padding: 0 2rem; }
+    .news-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+    .news-header h2 { font-size: 1.75rem; font-weight: 800; color: var(--teal-900); letter-spacing: -0.02em; }
+    .news-header a { font-size: 0.875rem; font-weight: 600; color: var(--orange); }
+    .news-row { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1.25rem; }
+    .n-card { border: 1.5px solid var(--border); border-radius: 16px; overflow: hidden; transition: all 0.2s; }
+    .n-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.08); transform: translateY(-3px); }
+    .n-img { height: 180px; background: var(--teal-100); display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+    .n-card.featured .n-img { height: 220px; background: linear-gradient(135deg, var(--teal-900), var(--teal-700)); color: rgba(255,255,255,0.3); font-size: 4rem; }
+    .n-body { padding: 1.5rem; }
+    .n-tag { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--orange); margin-bottom: 0.5rem; }
+    .n-body h3 { font-size: 0.95rem; font-weight: 700; color: var(--teal-900); margin-bottom: 0.5rem; line-height: 1.4; }
+    .n-card.featured .n-body h3 { font-size: 1.1rem; }
+    .n-body p { font-size: 0.82rem; color: var(--muted); line-height: 1.55; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--teal-900); padding: 2rem; }
+    .footer-bar { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+    footer p { font-size: 0.8rem; color: rgba(255,255,255,0.35); margin: 0; }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: 0.8rem; color: rgba(255,255,255,0.4); transition: color 0.15s; }
+    .footer-links a:hover { color: white; }
+  </style>
+</head>
+<body>
+  <div class="proto-badge">🎨 Prototype 2 — Modern Minimal (Clean &amp; Contemporary)</div>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-mark">🔥</div>
+        <div>
+          <div class="logo-name">AOFA</div>
+          <div class="logo-sub">Australian Outdoor Firewood Assoc.</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#" class="nav-link active">Home</a>
+        <a href="#" class="nav-link">About</a>
+        <a href="#" class="nav-link">Membership</a>
+        <a href="#" class="nav-link">Industry</a>
+        <a href="#" class="nav-link">Directory</a>
+        <a href="#" class="nav-link">News</a>
+      </nav>
+      <div class="header-btns">
+        <a href="#" class="btn-sec">Member Login</a>
+        <a href="#" class="btn-pri">Join Now</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-kicker">Australia's Peak Firewood Body</div>
+      <h1>Powering Australia's<br/><span>Firewood Industry</span></h1>
+      <p class="hero-desc">AOFA connects, supports, and advocates for firewood businesses across every Australian state and territory — from small local suppliers to major commercial producers.</p>
+      <div class="hero-ctas">
+        <a href="#" class="btn-big">Get Membership →</a>
+        <a href="#" class="btn-text">Find a supplier ↗</a>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-visual-img"></div>
+        <div class="hero-visual-stats">
+          <div class="v-stat">
+            <strong>500+</strong>
+            <span>Member businesses</span>
+          </div>
+          <div class="v-stat">
+            <strong>8</strong>
+            <span>States &amp; territories</span>
+          </div>
+          <div class="v-stat">
+            <strong>30 yrs</strong>
+            <span>Industry leadership</span>
+          </div>
+          <div class="v-stat">
+            <strong>$1.2B</strong>
+            <span>Industry value</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features">
+      <div class="features-header">
+        <h2>What AOFA Does For You</h2>
+        <a href="#">View all services →</a>
+      </div>
+      <div class="features-grid">
+        <div class="feat-card">
+          <div class="feat-icon">📋</div>
+          <h3>Industry Standards</h3>
+          <p>Setting quality, safety, and sustainability benchmarks recognised across Australia.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🏛️</div>
+          <h3>Policy Advocacy</h3>
+          <p>Representing your business to federal and state governments for fair outcomes.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🌿</div>
+          <h3>Sustainability</h3>
+          <p>Helping members navigate environmental obligations and certification pathways.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🤝</div>
+          <h3>Member Network</h3>
+          <p>Events, resources, and a national directory to grow your connections and business.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOIN + DIRECTORY -->
+    <div class="lower">
+      <div class="card-join">
+        <div class="kicker">Membership</div>
+        <h2>Join Australia's Firewood Community</h2>
+        <p>AOFA membership gives your business credibility, connections, and a national voice.</p>
+        <div class="perks">
+          <div class="perk">
+            <div class="perk-dot">✓</div>
+            <span>National directory listing</span>
+          </div>
+          <div class="perk">
+            <div class="perk-dot">✓</div>
+            <span>Government advocacy</span>
+          </div>
+          <div class="perk">
+            <div class="perk-dot">✓</div>
+            <span>Standards &amp; guidelines</span>
+          </div>
+          <div class="perk">
+            <div class="perk-dot">✓</div>
+            <span>Annual conference</span>
+          </div>
+          <div class="perk">
+            <div class="perk-dot">✓</div>
+            <span>Industry reports</span>
+          </div>
+          <div class="perk">
+            <div class="perk-dot">✓</div>
+            <span>Member networking</span>
+          </div>
+        </div>
+        <a href="#" class="cta-btn">View Membership Options →</a>
+      </div>
+
+      <div class="card-directory">
+        <h2>Find a Supplier</h2>
+        <p>Search our members directory to find a quality, trusted AOFA member in your area.</p>
+        <div class="dir-search">
+          <input type="text" placeholder="Suburb, city or postcode…" />
+          <button>Search</button>
+        </div>
+        <div class="state-pills">
+          <a href="#" class="s-pill all">All States</a>
+          <a href="#" class="s-pill">NSW</a>
+          <a href="#" class="s-pill">VIC</a>
+          <a href="#" class="s-pill">QLD</a>
+          <a href="#" class="s-pill">WA</a>
+          <a href="#" class="s-pill">SA</a>
+          <a href="#" class="s-pill">TAS</a>
+          <a href="#" class="s-pill">ACT</a>
+          <a href="#" class="s-pill">NT</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- NEWS -->
+    <section class="news">
+      <div class="news-header">
+        <h2>Latest News</h2>
+        <a href="#">All news →</a>
+      </div>
+      <div class="news-row">
+        <div class="n-card featured">
+          <div class="n-img">🪵</div>
+          <div class="n-body">
+            <div class="n-tag">Industry News</div>
+            <h3>New National Firewood Quality Standard Released</h3>
+            <p>AOFA, in collaboration with Standards Australia, has released an updated standard for firewood moisture content and species labelling across all states.</p>
+          </div>
+        </div>
+        <div class="n-card">
+          <div class="n-img">📅</div>
+          <div class="n-body">
+            <div class="n-tag">Events</div>
+            <h3>2026 Annual Conference — Melbourne</h3>
+            <p>Registrations are now open for our biggest industry gathering yet.</p>
+          </div>
+        </div>
+        <div class="n-card">
+          <div class="n-img">🏛️</div>
+          <div class="n-body">
+            <div class="n-tag">Policy</div>
+            <h3>State Smoke Management Regulations: Summary</h3>
+            <p>A state-by-state breakdown of current and proposed smoke regulation changes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-bar">
+      <p>© 2026 Australian Outdoor Firewood Association. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Contact</a>
+        <a href="#">Member Login</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

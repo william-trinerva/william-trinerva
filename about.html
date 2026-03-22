@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About AOFA – Australian Outdoor Firewood Association</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .page-hero { background: linear-gradient(135deg, var(--clr-primary) 0%, var(--clr-primary-mid) 100%); padding: calc(var(--header-height) + 4rem) 0 4rem; }
+    .page-hero h1 { color: white; }
+    .page-hero p { color: rgba(255,255,255,0.7); max-width: 600px; font-size: 1.1rem; }
+    .breadcrumb { display: flex; gap: 0.5rem; font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-bottom: 1rem; }
+    .breadcrumb a { color: rgba(255,255,255,0.5); } .breadcrumb a:hover { color: white; }
+    .content-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 4rem; align-items: start; }
+    .content-body h2 { margin-top: 2rem; margin-bottom: 1rem; }
+    .sidebar-card { background: var(--clr-light); border-radius: var(--radius-md); padding: 2rem; border: 1px solid var(--clr-mid-grey); }
+    .sidebar-card h3 { margin-bottom: 1rem; font-size: 1.1rem; }
+    .sidebar-card ul li { padding: 0.4rem 0; font-size: 0.9rem; border-bottom: 1px solid var(--clr-mid-grey); }
+    .sidebar-card ul li:last-child { border-bottom: none; }
+    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; }
+    .team-card { background: white; border-radius: var(--radius-md); padding: 1.5rem; border: 1px solid var(--clr-mid-grey); text-align: center; }
+    .team-avatar { width: 64px; height: 64px; border-radius: 50%; background: var(--clr-primary); margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+    .team-card h4 { font-size: 0.95rem; color: var(--clr-primary); }
+    .team-card p { font-size: 0.8rem; color: var(--clr-muted); }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🔥</span>
+        <span class="logo-text"><strong>AOFA</strong><small>Australian Outdoor Firewood Association</small></span>
+      </a>
+      <nav class="main-nav" id="main-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link active">About</a>
+        <a href="membership.html" class="nav-link">Membership</a>
+        <a href="industry.html" class="nav-link">Industry</a>
+        <a href="members.html" class="nav-link">Members Directory</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <a href="membership.html" class="btn btn-primary nav-cta">Join Now</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>About AOFA</span></div>
+      <span class="section-label">Who We Are</span>
+      <h1>About AOFA</h1>
+      <p>The Australian Outdoor Firewood Association has been the peak national body for the firewood industry for over 30 years.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container content-grid">
+      <div class="content-body">
+        <h2>Our Mission</h2>
+        <p>AOFA's mission is to lead, support, and grow a sustainable, professional, and viable Australian firewood industry. We represent the interests of producers, retailers, and allied businesses — advocating on their behalf to government, regulators, and the community.</p>
+        <p>We believe firewood is a renewable, carbon-neutral energy source that plays an important role in Australian homes and businesses. Our work ensures the industry can continue to thrive while meeting environmental and community obligations.</p>
+        <h2>Our History</h2>
+        <p>Founded in the early 1990s, AOFA emerged from the need for a unified national voice for an industry that was increasingly subject to environmental regulation, quality concerns, and government scrutiny. Over three decades, we have grown to represent hundreds of businesses across all Australian states and territories.</p>
+        <p>From developing the first national firewood quality standards to successfully advocating for workable smoke management regulation, AOFA's track record demonstrates the value of a strong, unified industry association.</p>
+        <h2>Our Values</h2>
+        <p>We are guided by four core values: <strong>Sustainability</strong> — ensuring the industry operates responsibly for future generations; <strong>Quality</strong> — promoting high standards across the supply chain; <strong>Integrity</strong> — acting transparently and ethically in all we do; and <strong>Community</strong> — supporting a connected, collaborative industry.</p>
+        <h2>Board of Directors</h2>
+        <p>AOFA is governed by an elected board of industry representatives drawn from across Australia.</p>
+        <div class="team-grid">
+          <div class="team-card">
+            <div class="team-avatar">👤</div>
+            <h4>Board Chair</h4>
+            <p>Victoria</p>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar">👤</div>
+            <h4>Deputy Chair</h4>
+            <p>New South Wales</p>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar">👤</div>
+            <h4>Treasurer</h4>
+            <p>Queensland</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="sidebar-card">
+          <h3>Quick Facts</h3>
+          <ul>
+            <li>Founded: Early 1990s</li>
+            <li>Members: 500+ businesses</li>
+            <li>Coverage: All 8 states/territories</li>
+            <li>Governed by: Elected board</li>
+            <li>Secretariat: Melbourne, VIC</li>
+          </ul>
+        </div>
+        <div class="sidebar-card" style="margin-top:1.5rem;">
+          <h3>Get Involved</h3>
+          <p style="font-size:0.9rem;margin-bottom:1rem;">Join AOFA and be part of shaping the future of Australia's firewood industry.</p>
+          <a href="membership.html" class="btn btn-primary" style="width:100%;justify-content:center;">Become a Member</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo footer-logo"><span class="logo-icon">🔥</span><span class="logo-text"><strong>AOFA</strong><small>Australian Outdoor Firewood Association</small></span></a>
+        <p>The peak national body representing Australia's firewood industry.</p>
+      </div>
+      <div class="footer-nav"><h4>Association</h4><a href="about.html">About AOFA</a><a href="membership.html">Membership</a><a href="industry.html">Industry Resources</a><a href="contact.html">Contact Us</a></div>
+      <div class="footer-nav"><h4>Quick Links</h4><a href="members.html">Members Directory</a><a href="industry.html">Standards</a><a href="membership.html">Join AOFA</a></div>
+      <div class="footer-contact"><h4>Contact</h4><p>📧 info@aofa.org.au</p><p>📞 1800 000 000</p></div>
+    </div>
+    <div class="footer-bottom"><div class="container footer-bottom-inner"><p>© 2026 Australian Outdoor Firewood Association. All rights reserved.</p><div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a></div></div></div>
+  </footer>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Industry Resources – AOFA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .page-hero { background: linear-gradient(135deg, var(--clr-primary) 0%, var(--clr-primary-mid) 100%); padding: calc(var(--header-height) + 4rem) 0 4rem; }
+    .page-hero h1 { color: white; } .page-hero p { color: rgba(255,255,255,0.7); max-width: 600px; font-size: 1.1rem; }
+    .breadcrumb { display: flex; gap: 0.5rem; font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-bottom: 1rem; }
+    .breadcrumb a { color: rgba(255,255,255,0.5); }
+    .resources-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 3rem; }
+    .resource-card { background: white; border-radius: var(--radius-md); border: 1px solid var(--clr-mid-grey); padding: 2rem; transition: all 0.2s; }
+    .resource-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+    .resource-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .resource-card h3 { font-size: 1rem; color: var(--clr-primary); margin-bottom: 0.5rem; }
+    .resource-card p { font-size: 0.875rem; color: var(--clr-muted); margin-bottom: 1rem; }
+    .resource-card .card-link { font-size: 0.875rem; color: var(--clr-accent); font-weight: 600; }
+    .news-list { display: flex; flex-direction: column; gap: 0; }
+    .news-entry { padding: 1.75rem 0; border-bottom: 1px solid var(--clr-mid-grey); display: grid; grid-template-columns: 120px 1fr; gap: 1.5rem; }
+    .news-date-block { background: var(--clr-light); border-radius: var(--radius-sm); padding: 1rem; text-align: center; flex-shrink: 0; align-self: start; }
+    .news-date-block strong { display: block; font-size: 1.6rem; color: var(--clr-primary); line-height: 1; }
+    .news-date-block span { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--clr-muted); }
+    .news-entry h3 { font-size: 1rem; color: var(--clr-primary); margin-bottom: 0.4rem; }
+    .news-entry p { font-size: 0.875rem; color: var(--clr-muted); margin-bottom: 0.5rem; }
+    .news-entry .news-tag { display: inline-block; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.2rem 0.6rem; border-radius: 100px; background: rgba(200,84,26,0.1); color: var(--clr-accent); margin-bottom: 0.5rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo"><span class="logo-icon">🔥</span><span class="logo-text"><strong>AOFA</strong><small>Australian Outdoor Firewood Association</small></span></a>
+      <nav class="main-nav" id="main-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="membership.html" class="nav-link">Membership</a>
+        <a href="industry.html" class="nav-link active">Industry</a>
+        <a href="members.html" class="nav-link">Members Directory</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <a href="membership.html" class="btn btn-primary nav-cta">Join Now</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Industry Resources</span></div>
+      <span class="section-label">Industry Hub</span>
+      <h1>Industry Resources &amp; News</h1>
+      <p>Standards, guidelines, policy updates, and news for Australia's firewood industry. Members access additional resources including full industry data reports.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <span class="section-label">Resources</span>
+      <h2 style="margin-bottom:2rem;">Standards &amp; Guidelines</h2>
+      <div class="resources-grid">
+        <div class="resource-card">
+          <div class="resource-icon">📋</div>
+          <h3>National Firewood Quality Standard</h3>
+          <p>The current national standard covering moisture content, species labelling, measurement, and quality grading for retail firewood.</p>
+          <a href="#" class="card-link">Download PDF →</a>
+        </div>
+        <div class="resource-card">
+          <div class="resource-icon">🌿</div>
+          <h3>Sustainable Harvesting Guidelines</h3>
+          <p>Best-practice guidelines for firewood producers on responsible forest harvesting and environmental compliance.</p>
+          <a href="#" class="card-link">Download PDF →</a>
+        </div>
+        <div class="resource-card">
+          <div class="resource-icon">🔥</div>
+          <h3>Consumer Firewood Safety Guide</h3>
+          <p>A practical guide for consumers on safe firewood storage, seasoning, and use — suitable for sharing with customers.</p>
+          <a href="#" class="card-link">Download PDF →</a>
+        </div>
+        <div class="resource-card">
+          <div class="resource-icon">🏛️</div>
+          <h3>Smoke Management Regulation Summary</h3>
+          <p>A state-by-state summary of current smoke management and air quality regulations affecting the firewood industry.</p>
+          <a href="#" class="card-link">Member Login Required →</a>
+        </div>
+        <div class="resource-card">
+          <div class="resource-icon">📊</div>
+          <h3>Annual Industry Data Report 2025</h3>
+          <p>Comprehensive market data, production volumes, pricing trends, and consumer insights for the Australian firewood market.</p>
+          <a href="#" class="card-link">Member Login Required →</a>
+        </div>
+        <div class="resource-card">
+          <div class="resource-icon">🏆</div>
+          <h3>Eco-Certification Pathway Guide</h3>
+          <p>Step-by-step guidance for AOFA members seeking recognised eco-certification for their firewood supply chain.</p>
+          <a href="#" class="card-link">Download PDF →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-light">
+    <div class="container">
+      <span class="section-label">Latest</span>
+      <h2 style="margin-bottom:2rem;">News &amp; Policy Updates</h2>
+      <div class="news-list">
+        <div class="news-entry">
+          <div class="news-date-block"><strong>22</strong><span>Mar 2026</span></div>
+          <div>
+            <div class="news-tag">Industry News</div>
+            <h3>New National Firewood Quality Standard Released</h3>
+            <p>AOFA, in collaboration with Standards Australia, has released an updated national quality standard for firewood moisture content and species labelling. The new standard takes effect from 1 July 2026 and applies to all retail firewood sold in Australia.</p>
+            <a href="#" class="card-link">Read full article →</a>
+          </div>
+        </div>
+        <div class="news-entry">
+          <div class="news-date-block"><strong>14</strong><span>Feb 2026</span></div>
+          <div>
+            <div class="news-tag">Events</div>
+            <h3>2026 Annual Conference – Melbourne – Registrations Now Open</h3>
+            <p>AOFA's 2026 Annual Conference will be held in Melbourne on 15–16 May. This year's program focuses on sustainability pathways, emerging regulation, and market opportunities. Full member ticket includes two days of sessions, the networking dinner, and trade exhibition access.</p>
+            <a href="contact.html" class="card-link">Register now →</a>
+          </div>
+        </div>
+        <div class="news-entry">
+          <div class="news-date-block"><strong>08</strong><span>Jan 2026</span></div>
+          <div>
+            <div class="news-tag">Policy</div>
+            <h3>State Smoke Management Regulations: Member Summary</h3>
+            <p>AOFA has published a comprehensive state-by-state guide to current and proposed smoke management regulations. Key updates include new emission factor requirements in NSW and expanded no-burn day provisions in VIC and ACT. Members can download the full summary from the member resources portal.</p>
+            <a href="#" class="card-link">Read full article →</a>
+          </div>
+        </div>
+        <div class="news-entry">
+          <div class="news-date-block"><strong>20</strong><span>Nov 2025</span></div>
+          <div>
+            <div class="news-tag">Sustainability</div>
+            <h3>New Eco-Certification Pathway Now Available for AOFA Members</h3>
+            <p>AOFA has partnered with a leading third-party certification body to offer a streamlined, cost-effective eco-certification pathway for member businesses. The program covers sustainable sourcing, chain-of-custody, and consumer-facing certification marks.</p>
+            <a href="#" class="card-link">Read full article →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand"><a href="index.html" class="logo footer-logo"><span class="logo-icon">🔥</span><span class="logo-text"><strong>AOFA</strong><small>Australian Outdoor Firewood Association</small></span></a><p>The peak national body representing Australia's firewood industry.</p></div>
+      <div class="footer-nav"><h4>Association</h4><a href="about.html">About AOFA</a><a href="membership.html">Membership</a><a href="industry.html">Industry Resources</a><a href="contact.html">Contact Us</a></div>
+      <div class="footer-nav"><h4>Quick Links</h4><a href="members.html">Members Directory</a><a href="industry.html">Standards</a><a href="membership.html">Join AOFA</a></div>
+      <div class="footer-contact"><h4>Contact</h4><p>📧 info@aofa.org.au</p><p>📞 1800 000 000</p></div>
+    </div>
+    <div class="footer-bottom"><div class="container footer-bottom-inner"><p>© 2026 Australian Outdoor Firewood Association. All rights reserved.</p><div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a></div></div></div>
+  </footer>
+  <script src="main.js"></script>
+</body>
+</html>

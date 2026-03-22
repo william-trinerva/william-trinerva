@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Membership – AOFA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .page-hero { background: linear-gradient(135deg, var(--clr-primary) 0%, var(--clr-primary-mid) 100%); padding: calc(var(--header-height) + 4rem) 0 4rem; }
+    .page-hero h1 { color: white; } .page-hero p { color: rgba(255,255,255,0.7); max-width: 600px; font-size: 1.1rem; }
+    .breadcrumb { display: flex; gap: 0.5rem; font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-bottom: 1rem; }
+    .breadcrumb a { color: rgba(255,255,255,0.5); }
+    .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1rem; }
+    .tier-card { background: white; border-radius: var(--radius-md); border: 2px solid var(--clr-mid-grey); padding: 2.5rem 2rem; display: flex; flex-direction: column; transition: all 0.25s; }
+    .tier-card:hover { border-color: var(--clr-accent); transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .tier-card.featured { border-color: var(--clr-accent); background: var(--clr-primary); color: white; transform: scale(1.03); }
+    .tier-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--clr-accent); margin-bottom: 0.5rem; }
+    .tier-card.featured .tier-label { color: #f4a96a; }
+    .tier-name { font-size: 1.4rem; font-weight: 700; color: var(--clr-primary); margin-bottom: 0.25rem; }
+    .tier-card.featured .tier-name { color: white; }
+    .tier-price { font-size: 2.2rem; font-weight: 800; color: var(--clr-accent); margin-bottom: 0.25rem; }
+    .tier-card.featured .tier-price { color: #f4a96a; }
+    .tier-price small { font-size: 0.9rem; font-weight: 500; }
+    .tier-desc { font-size: 0.85rem; color: var(--clr-muted); margin-bottom: 1.5rem; }
+    .tier-card.featured .tier-desc { color: rgba(255,255,255,0.65); }
+    .tier-features { flex: 1; margin-bottom: 2rem; }
+    .tier-features li { padding: 0.4rem 0; font-size: 0.875rem; border-bottom: 1px solid var(--clr-mid-grey); display: flex; gap: 0.5rem; }
+    .tier-card.featured .tier-features li { border-color: rgba(255,255,255,0.12); color: rgba(255,255,255,0.85); }
+    .tier-features li::before { content: '✓'; color: var(--clr-accent); font-weight: 700; flex-shrink: 0; }
+    .tier-card.featured .tier-features li::before { color: #f4a96a; }
+    .tier-card.featured .btn-primary { background: var(--clr-accent); }
+    .tier-card:not(.featured) .btn-primary { background: var(--clr-primary); border-color: var(--clr-primary); }
+    .faq { max-width: 760px; margin: 0 auto; }
+    .faq-item { border-bottom: 1px solid var(--clr-mid-grey); padding: 1.5rem 0; }
+    .faq-item h3 { font-size: 1rem; color: var(--clr-primary); margin-bottom: 0.6rem; }
+    .faq-item p { font-size: 0.9rem; color: var(--clr-muted); }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo"><span class="logo-icon">🔥</span><span class="logo-text"><strong>AOFA</strong><small>Australian Outdoor Firewood Association</small></span></a>
+      <nav class="main-nav" id="main-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="membership.html" class="nav-link active">Membership</a>
+        <a href="industry.html" class="nav-link">Industry</a>
+        <a href="members.html" class="nav-link">Members Directory</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <a href="membership.html" class="btn btn-primary nav-cta">Join Now</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Membership</span></div>
+      <span class="section-label">Join AOFA</span>
+      <h1>Membership Options</h1>
+      <p>Choose the membership tier that best suits your business. All members receive core benefits — higher tiers unlock additional advocacy, data, and branding opportunities.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="tiers">
+        <div class="tier-card">
+          <div class="tier-label">Sole Trader / Small Business</div>
+          <div class="tier-name">Associate</div>
+          <div class="tier-price">$195<small>/yr</small></div>
+          <div class="tier-desc">For sole traders and micro businesses with fewer than 5 employees.</div>
+          <ul class="tier-features">
+            <li>Members directory listing</li>
+            <li>AOFA member badge &amp; logo use</li>
+            <li>Industry newsletter</li>
+            <li>Discounted conference tickets</li>
+            <li>Access to member resources</li>
+          </ul>
+          <a href="contact.html" class="btn btn-primary" style="justify-content:center;">Join as Associate</a>
+        </div>
+        <div class="tier-card featured">
+          <div class="tier-label">⭐ Most Popular</div>
+          <div class="tier-name">Full Member</div>
+          <div class="tier-price">$495<small>/yr</small></div>
+          <div class="tier-desc">For established businesses — the most comprehensive membership tier for active industry participants.</div>
+          <ul class="tier-features">
+            <li>Everything in Associate</li>
+            <li>Priority directory placement</li>
+            <li>Full conference access (2 tickets)</li>
+            <li>Government advocacy representation</li>
+            <li>Access to member-only reports &amp; data</li>
+            <li>Industry standards documentation</li>
+            <li>Voting rights at AGM</li>
+          </ul>
+          <a href="contact.html" class="btn btn-primary" style="justify-content:center;">Join as Full Member</a>
+        </div>
+        <div class="tier-card">
+          <div class="tier-label">Large Business / Corporate</div>
+          <div class="tier-name">Corporate</div>
+          <div class="tier-price">$1,200<small>/yr</small></div>
+          <div class="tier-desc">For large operators, wholesalers, and allied industry businesses seeking maximum visibility and influence.</div>
+          <ul class="tier-features">
+            <li>Everything in Full Member</li>
+            <li>Featured homepage directory listing</li>
+            <li>4 conference tickets + sponsor recognition</li>
+            <li>Board nomination eligibility</li>
+            <li>Co-branding on key publications</li>
+            <li>Direct access to government submissions</li>
+          </ul>
+          <a href="contact.html" class="btn btn-primary" style="justify-content:center;">Join as Corporate</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-light">
+    <div class="container">
+      <div class="section-header" style="align-items:center;text-align:center;">
+        <span class="section-label">FAQ</span>
+        <h2>Membership Questions</h2>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <h3>How do I apply for membership?</h3>
+          <p>Complete the online application form via the Contact page, or call us on 1800 000 000. Our team will be in touch within 2 business days to process your application.</p>
+        </div>
+        <div class="faq-item">
+          <h3>When does my membership renew?</h3>
+          <p>Memberships run on a 12-month calendar year basis (January–December). Pro-rata rates are available for applications received after 1 July.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I upgrade my membership tier?</h3>
+          <p>Yes. You can upgrade at any time by contacting the AOFA secretariat. A pro-rata adjustment will be applied for the remainder of your membership year.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Are there membership categories for non-commercial members?</h3>
+          <p>AOFA also offers an Industry Supporter category for allied businesses, government bodies, and research organisations with an interest in the firewood sector. Contact us for details.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand"><a href="index.html" class="logo footer-logo"><span class="logo-icon">🔥</span><span class="logo-text"><strong>AOFA</strong><small>Australian Outdoor Firewood Association</small></span></a><p>The peak national body representing Australia's firewood industry.</p></div>
+      <div class="footer-nav"><h4>Association</h4><a href="about.html">About AOFA</a><a href="membership.html">Membership</a><a href="industry.html">Industry Resources</a><a href="contact.html">Contact Us</a></div>
+      <div class="footer-nav"><h4>Quick Links</h4><a href="members.html">Members Directory</a><a href="industry.html">Standards</a><a href="membership.html">Join AOFA</a></div>
+      <div class="footer-contact"><h4>Contact</h4><p>📧 info@aofa.org.au</p><p>📞 1800 000 000</p></div>
+    </div>
+    <div class="footer-bottom"><div class="container footer-bottom-inner"><p>© 2026 Australian Outdoor Firewood Association. All rights reserved.</p><div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a></div></div></div>
+  </footer>
+  <script src="main.js"></script>
+</body>
+</html>

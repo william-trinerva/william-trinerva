@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Members Directory – AOFA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .page-hero { background: linear-gradient(135deg, var(--clr-primary) 0%, var(--clr-primary-mid) 100%); padding: calc(var(--header-height) + 4rem) 0 4rem; }
+    .page-hero h1 { color: white; } .page-hero p { color: rgba(255,255,255,0.7); max-width: 600px; font-size: 1.1rem; }
+    .breadcrumb { display: flex; gap: 0.5rem; font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-bottom: 1rem; }
+    .breadcrumb a { color: rgba(255,255,255,0.5); }
+    .dir-layout { display: grid; grid-template-columns: 240px 1fr; gap: 2.5rem; align-items: start; }
+    .dir-sidebar { position: sticky; top: calc(var(--header-height) + 1rem); }
+    .filter-box { background: white; border-radius: var(--radius-md); border: 1px solid var(--clr-mid-grey); padding: 1.5rem; }
+    .filter-box h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--clr-muted); margin-bottom: 1rem; }
+    .state-filter-list { display: flex; flex-direction: column; gap: 0.1rem; }
+    .state-filter {
+      display: block; padding: 0.55rem 0.9rem; border-radius: 6px;
+      font-size: 0.9rem; font-weight: 500; color: var(--clr-body-text);
+      transition: all 0.15s; cursor: pointer; border: none; background: none; text-align: left; width: 100%;
+    }
+    .state-filter:hover { background: var(--clr-light); }
+    .state-filter.active { background: var(--clr-primary); color: white; }
+    .dir-search-bar { display: flex; gap: 0.75rem; margin-bottom: 2rem; }
+    .dir-search-bar input {
+      flex: 1; padding: 0.75rem 1.25rem; border: 1.5px solid var(--clr-mid-grey);
+      border-radius: var(--radius-sm); font-size: 0.9rem; font-family: 'Inter', sans-serif;
+      outline: none; transition: border-color 0.15s;
+    }
+    .dir-search-bar input:focus { border-color: var(--clr-primary-mid); }
+    .dir-search-bar button { padding: 0.75rem 1.5rem; background: var(--clr-primary); color: white; border: none; border-radius: var(--radius-sm); font-weight: 600; cursor: pointer; }
+    .state-section { margin-bottom: 3rem; }
+    .state-heading {
+      display: flex; align-items: center; gap: 1rem;
+      padding-bottom: 0.75rem; border-bottom: 2px solid var(--clr-primary);
+      margin-bottom: 1.5rem;
+    }
+    .state-heading h2 { font-size: 1.3rem; color: var(--clr-primary); margin: 0; }
+    .state-count { background: var(--clr-primary); color: white; font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 100px; }
+    .members-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .member-card {
+      background: white; border-radius: var(--radius-md); padding: 1.5rem;
+      border: 1px solid var(--clr-mid-grey); transition: all 0.2s;
+    }
+    .member-card:hover { box-shadow: var(--shadow-md); border-color: var(--clr-accent); }
+    .member-card h3 { font-size: 1rem; color: var(--clr-primary); margin-bottom: 0.25rem; }
+    .member-card .member-type { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--clr-accent); margin-bottom: 0.75rem; }
+    .member-card p { font-size: 0.85rem; color: var(--clr-muted); margin: 0; }
+    .member-card .member-location { display: flex; gap: 0.4rem; align-items: center; font-size: 0.82rem; color: var(--clr-muted); margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--clr-mid-grey); }
+    .coming-soon { background: var(--clr-light); border-radius: var(--radius-md); padding: 2rem; text-align: center; color: var(--clr-muted); border: 2px dashed var(--clr-mid-grey); }
+    .coming-soon h3 { color: var(--clr-muted); font-size: 1rem; margin-bottom: 0.5rem; }
+    .coming-soon p { font-size: 0.875rem; margin: 0; }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo"><span class="logo-icon">🔥</span><span class="logo-text"><strong>AOFA</strong><small>Australian Outdoor Firewood Association</small></span></a>
+      <nav class="main-nav" id="main-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="membership.html" class="nav-link">Membership</a>
+        <a href="industry.html" class="nav-link">Industry</a>
+        <a href="members.html" class="nav-link active">Members Directory</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <a href="membership.html" class="btn btn-primary nav-cta">Join Now</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Members Directory</span></div>
+      <span class="section-label">Find a Supplier</span>
+      <h1>Members Directory</h1>
+      <p>Browse AOFA's national members directory to find a trusted, quality firewood supplier in your state or territory. All listed members are current financial AOFA members and abide by our Code of Conduct.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="dir-search-bar">
+        <input type="text" placeholder="Search by business name, suburb, or postcode…" />
+        <button>Search</button>
+      </div>
+      <div class="dir-layout">
+        <div class="dir-sidebar">
+          <div class="filter-box">
+            <h3>Filter by State</h3>
+            <div class="state-filter-list">
+              <button class="state-filter active">All States &amp; Territories</button>
+              <button class="state-filter" id="nsw">New South Wales</button>
+              <button class="state-filter" id="vic">Victoria</button>
+              <button class="state-filter" id="qld">Queensland</button>
+              <button class="state-filter" id="wa">Western Australia</button>
+              <button class="state-filter" id="sa">South Australia</button>
+              <button class="state-filter" id="tas">Tasmania</button>
+              <button class="state-filter" id="act">ACT</button>
+              <button class="state-filter" id="nt">Northern Territory</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dir-main">
+          <!-- NSW -->
+          <div class="state-section" id="section-nsw">
+            <div class="state-heading">
+              <h2>New South Wales</h2>
+              <span class="state-count">4 members</span>
+            </div>
+            <div class="members-grid">
+              <div class="member-card">
+                <h3>Blue Mountains Firewood Co.</h3>
+                <div class="member-type">Producer &amp; Retailer</div>
+                <p>Quality hardwood firewood sourced from sustainably managed forests in the Blue Mountains region.</p>
+                <div class="member-location">📍 Katoomba, NSW &nbsp;|&nbsp; 📞 02 0000 0000</div>
+              </div>
+              <div class="member-card">
+                <h3>Hunter Valley Wood Supply</h3>
+                <div class="member-type">Wholesale Producer</div>
+                <p>Large-scale hardwood production serving residential and commercial customers across the Hunter region.</p>
+                <div class="member-location">📍 Cessnock, NSW &nbsp;|&nbsp; 📞 02 0000 0001</div>
+              </div>
+              <div class="member-card">
+                <h3>Southern Highlands Timber</h3>
+                <div class="member-type">Retailer</div>
+                <p>Family-owned firewood retail business serving the Southern Highlands for over 20 years.</p>
+                <div class="member-location">📍 Bowral, NSW &nbsp;|&nbsp; 📞 02 0000 0002</div>
+              </div>
+              <div class="member-card">
+                <h3>Riverina Wood Products</h3>
+                <div class="member-type">Producer</div>
+                <p>Specialist red gum and box ironbark firewood producer supplying the Riverina region.</p>
+                <div class="member-location">📍 Wagga Wagga, NSW &nbsp;|&nbsp; 📞 02 0000 0003</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- VIC -->
+          <div class="state-section" id="section-vic">
+            <div class="state-heading">
+              <h2>Victoria</h2>
+              <span class="state-count">5 members</span>
+            </div>
+            <div class="members-grid">
+              <div class="member-card">
+                <h3>Dandenong Ranges Firewood</h3>
+                <div class="member-type">Retailer</div>
+                <p>Premium firewood delivery across Melbourne's east, specialising in mixed hardwood splits.</p>
+                <div class="member-location">📍 Belgrave, VIC &nbsp;|&nbsp; 📞 03 0000 0000</div>
+              </div>
+              <div class="member-card">
+                <h3>Gippsland Timber Group</h3>
+                <div class="member-type">Wholesale Producer</div>
+                <p>Commercial-scale hardwood production from sustainably managed Gippsland forests.</p>
+                <div class="member-location">📍 Traralgon, VIC &nbsp;|&nbsp; 📞 03 0000 0001</div>
+              </div>
+              <div class="member-card">
+                <h3>Macedon Ranges Wood Co.</h3>
+                <div class="member-type">Producer &amp; Retailer</div>
+                <p>Local, sustainable firewood production serving the Macedon Ranges and wider Melbourne region.</p>
+                <div class="member-location">📍 Kyneton, VIC &nbsp;|&nbsp; 📞 03 0000 0002</div>
+              </div>
+              <div class="member-card">
+                <h3>Murray Valley Firewood</h3>
+                <div class="member-type">Producer</div>
+                <p>Red gum specialist supplying northern Victoria and southern NSW wholesale markets.</p>
+                <div class="member-location">📍 Echuca, VIC &nbsp;|&nbsp; 📞 03 0000 0003</div>
+              </div>
+              <div class="member-card">
+                <h3>Otways Wood Supplies</h3>
+                <div class="member-type">Retailer</div>
+                <p>Retail firewood outlet servicing Geelong and the Surf Coast, with certified sustainable supply.</p>
+                <div class="member-location">📍 Geelong, VIC &nbsp;|&nbsp; 📞 03 0000 0004</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- QLD -->
+          <div class="state-section" id="section-qld">
+            <div class="state-heading">
+              <h2>Queensland</h2>
+              <span class="state-count">2 members</span>
+            </div>
+            <div class="members-grid">
+              <div class="member-card">
+                <h3>Darling Downs Firewood</h3>
+                <div class="member-type">Producer &amp; Retailer</div>
+                <p>Ironbark and box firewood producer serving Toowoomba, Brisbane, and surrounding areas.</p>
+                <div class="member-location">📍 Toowoomba, QLD &nbsp;|&nbsp; 📞 07 0000 0000</div>
+              </div>
+              <div class="member-card">
+                <h3>Granite Belt Wood Co.</h3>
+                <div class="member-type">Retailer</div>
+                <p>Quality firewood for the Granite Belt wine country and surrounding cooler climate areas of Queensland.</p>
+                <div class="member-location">📍 Stanthorpe, QLD &nbsp;|&nbsp; 📞 07 0000 0001</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- States with "coming soon" -->
+          <div class="state-section" id="section-wa">
+            <div class="state-heading"><h2>Western Australia</h2><span class="state-count">Listings pending</span></div>
+            <div class="coming-soon"><h3>Member listings coming soon</h3><p>WA member entries are currently being collated. <a href="contact.html" style="color:var(--clr-accent)">Contact us</a> to list your business.</p></div>
+          </div>
+          <div class="state-section" id="section-sa">
+            <div class="state-heading"><h2>South Australia</h2><span class="state-count">Listings pending</span></div>
+            <div class="coming-soon"><h3>Member listings coming soon</h3><p>SA member entries are currently being collated. <a href="contact.html" style="color:var(--clr-accent)">Contact us</a> to list your business.</p></div>
+          </div>
+          <div class="state-section" id="section-tas">
+            <div class="state-heading"><h2>Tasmania</h2><span class="state-count">Listings pending</span></div>
+            <div class="coming-soon"><h3>Member listings coming soon</h3><p>TAS member entries are currently being collated. <a href="contact.html" style="color:var(--clr-accent)">Contact us</a> to list your business.</p></div>
+          </div>
+          <div class="state-section" id="section-act">
+            <div class="state-heading"><h2>ACT</h2><span class="state-count">Listings pending</span></div>
+            <div class="coming-soon"><h3>Member listings coming soon</h3><p>ACT member entries are currently being collated. <a href="contact.html" style="color:var(--clr-accent)">Contact us</a> to list your business.</p></div>
+          </div>
+          <div class="state-section" id="section-nt">
+            <div class="state-heading"><h2>Northern Territory</h2><span class="state-count">Listings pending</span></div>
+            <div class="coming-soon"><h3>Member listings coming soon</h3><p>NT member entries are currently being collated. <a href="contact.html" style="color:var(--clr-accent)">Contact us</a> to list your business.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA to join directory -->
+  <section class="section membership-cta">
+    <div class="container" style="text-align:center;max-width:680px;">
+      <span class="section-label light">Get Listed</span>
+      <h2 style="color:white;">Is Your Business Missing from the Directory?</h2>
+      <p style="color:rgba(255,255,255,0.75);margin-bottom:2rem;">All current AOFA financial members are eligible for a free directory listing. If your business is not listed, contact us to have it added.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="membership.html" class="btn btn-light btn-lg">Become a Member</a>
+        <a href="contact.html" class="btn btn-outline btn-lg">Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand"><a href="index.html" class="logo footer-logo"><span class="logo-icon">🔥</span><span class="logo-text"><strong>AOFA</strong><small>Australian Outdoor Firewood Association</small></span></a><p>The peak national body representing Australia's firewood industry.</p></div>
+      <div class="footer-nav"><h4>Association</h4><a href="about.html">About AOFA</a><a href="membership.html">Membership</a><a href="industry.html">Industry Resources</a><a href="contact.html">Contact Us</a></div>
+      <div class="footer-nav"><h4>Quick Links</h4><a href="members.html">Members Directory</a><a href="industry.html">Standards</a><a href="membership.html">Join AOFA</a></div>
+      <div class="footer-contact"><h4>Contact</h4><p>📧 info@aofa.org.au</p><p>📞 1800 000 000</p></div>
+    </div>
+    <div class="footer-bottom"><div class="container footer-bottom-inner"><p>© 2026 Australian Outdoor Firewood Association. All rights reserved.</p><div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a></div></div></div>
+  </footer>
+  <script src="main.js"></script>
+</body>
+</html>
